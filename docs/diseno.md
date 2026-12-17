@@ -593,4 +593,17 @@ _Agregado el 2026-12-17._ El producto terminado también se **muestra**: a un cl
 5. ~~**D9 aparte o dentro de D8.**~~ Decidido (17/12): repartida. Cada evento en su historia; el D9 revisa la cobertura y arma el tablero.
 6. ~~**Visibilidad del repo del código.**~~ Decidido (17/12): **público por defecto**, y se decide por proyecto. Se pregunta en el D0; un proyecto de cliente puede ir privado.
 7. ~~**Fichas de teoría.**~~ Decidido (17/12): cada una la primera vez que aparece su concepto.
-8. ~~**Herramienta de diseño.**~~ Decidido (17/12): Figma con dos caminos, estándar y pago. Propuesto: contratar Professional con asiento Full o Dev. Code Connect queda afuera (pide Organization) y lo reemplaza `componentes.md`.
+8. ~~**Herramienta de diseño.**~~ Decidido (17/12): Figma con dos caminos, estándar y pago. Decidido: contratar Professional con asiento Full o Dev. Code Connect queda afuera (pide Organization) y lo reemplaza `componentes.md`.
+9. ~~**Eventos de métricas.**~~ Decidido (17/12): por defecto, una tabla propia `eventos` en PostgreSQL (gratis, datos propios, funnel con SQL). Un servicio como PostHog, solo si se quieren tableros hechos; se decide en el D3 con ADR.
+10. ~~**Monitoreo.**~~ Decidido (17/12): depende del proyecto. Por defecto, endpoint `/health` + monitor externo gratuito que avisa por mail + logs de Railway; si el producto tiene login, un panel de desarrollador.
+11. ~~**Feature flags.**~~ Decidido (17/12): por defecto, una tabla propia (flag por local o empresa) para prender funcionalidades solo en el piloto sin volver a desplegar.
+12. ~~**CI.**~~ Decidido (17/12): GitHub Actions. Turnos 2.0 no tiene CI hoy: en modo adoptar entra como pieza «ya».
+13. ~~**Umbral de mutación.**~~ Decidido (17/12): 80% sobre el código nuevo del dominio y los casos de uso (de cada 10 errores sembrados, los tests detectan al menos 8).
+14. ~~**Licencia del kit.**~~ Decidido (17/12): MIT.
+15. ~~**Estreno.**~~ Decidido (17/12): con resto-qr (producto nuevo) y con Turnos 2.0 (modo adoptar).
+
+## Construcción v0.1 (17/12)
+- La skill reusa `lib.js` y `mapa-producto.js` del kit de producto con `KIT_ESTRUCTURA`. Para eso `lib.js` suma dos filtros opcionales, sin efecto en `/producto`: `KIT_MODO` (el DR solo entra en modo adoptar) y `KIT_PROFUNDIDAD=rapido` (salen las unidades con `"rapido": false`).
+- `crear.js` es propio (no inicializa git porque vive dentro del repo del código, y escribe bitácora con "Dónde estamos" y `aprendizaje.md`). `mapa.js` lee el modo y la profundidad del README del desarrollo.
+- Probado en el scratchpad en tres combinaciones: nuevo completo (71 archivos), nuevo rápido (36) y adoptar completo (81).
+- Pendiente para la v0.2: las vistas propias del mapa (tablero de historias, trazabilidad e hitos), `handoff.json` exportado desde el kit de producto e IDs por escenario, scripts de relevamiento y de portfolio.

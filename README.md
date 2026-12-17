@@ -4,7 +4,7 @@ Un método para llevar un producto **de la definición al código funcionando** 
 
 Es una extensión del **[kit de producto](https://github.com/juanxbini2026/kit-producto)**: arranca donde ese kit termina, con el producto ya definido.
 
-> **Estado: en diseño.** Este repo tiene hoy el [diseño completo del kit](docs/diseno.md). La skill, el agente revisor y los scripts se construyen a continuación (ver [Hoja de ruta](#hoja-de-ruta)).
+> **Estado: versión 0.1.** La skill `/desarrollo`, sus tres agentes, las plantillas y los scripts ya funcionan. Todavía no se usó en un producto real: se estrena con resto-qr (producto nuevo) y con Turnos 2.0 (modo adoptar). El diseño completo está en [docs/diseno.md](docs/diseno.md).
 
 ## Por qué existe
 
@@ -90,8 +90,6 @@ Se sale del stack con una decisión registrada: Next.js solo si el producto nece
 
 ## Instalación
 
-> Todavía no hay nada para instalar: el kit está en diseño. Cuando esté la skill, se va a instalar así, igual que los otros kits de la familia.
-
 **Requisitos**
 - [Claude Code](https://claude.com/claude-code)
 - Node.js
@@ -106,12 +104,12 @@ Se sale del stack con una decisión registrada: Next.js solo si el producto nece
 powershell -ExecutionPolicy Bypass -File instalar.ps1
 ```
 
+Si el kit de producto no está en `~/.claude/skills/producto`, indicá su carpeta en la variable `KIT_PRODUCTO`.
+
 ## Uso
 
-> Así se va a usar cuando exista la skill.
-
 1. **Definí el producto** con `/producto` (kit de producto) hasta cerrar las historias y sus criterios.
-2. En el repo del código, escribí **`/desarrollo`**. La skill lee el producto, arma `docs/desarrollo/` y arranca por el handoff.
+2. En el repo del código, escribí **`/desarrollo`**. La skill pregunta si es un producto nuevo o un proyecto existente y si va completo o rápido, lee el producto, arma `docs/desarrollo/` y arranca por el handoff (o por el relevamiento, en un proyecto existente).
 3. **Avanzá módulo por módulo.** En cada unidad, Claude explica el concepto, lo aplica al producto y propone; vos decidís y aprobás. Antes de pasar de módulo, el agente revisor lo mira contra su gate.
 4. **Construí historia por historia.** Cada historia tiene su archivo y sus 7 pasos, desde el diseño técnico hasta el merge.
 5. **Seguí el avance** en `docs/desarrollo/mapa.html`: módulos, tablero de historias, trazabilidad e hitos.
@@ -134,16 +132,52 @@ Así queda la documentación de un producto en su repo de código:
     └── portfolio/        el caso y sus capturas
 ```
 
+### Los scripts por su cuenta
+
+```powershell
+node ~/.claude/skills/desarrollo/scripts/crear.js <repo del código> "<Nombre>" nuevo completo
+```
+
+```powershell
+node ~/.claude/skills/desarrollo/scripts/mapa.js <repo del código>/docs/desarrollo
+```
+
+`crear.js` acepta `nuevo` o `adoptar` y `completo` o `rapido`. No pisa archivos: se puede correr de nuevo para sumar unidades.
+
+### Qué trae
+
+```
+skills/desarrollo/
+├── SKILL.md                 cómo conduce Claude cada sesión
+├── scripts/                 crear.js, mapa.js (reusan los del kit de producto)
+└── references/
+    ├── estructura.json      módulos, unidades, encadenamiento y modo rápido
+    ├── modulos.md           cada módulo con su gate
+    ├── ciclo-historia.md    los 7 pasos de cada historia y la lista de ataques
+    ├── adoptar.md           proyectos que ya existen
+    ├── modos.md             nuevo o adoptar, completo o rápido, stack por defecto
+    ├── nivel.md             qué se explica completo y qué se recuerda
+    ├── teoria/              fichas de teoría (crecen con el uso)
+    └── plantillas/          historia, ADR, ficha de clase, ficha de componente, perfil
+agents/desarrollo/
+├── revisor-desarrollo.md    revisa cada módulo contra su gate
+├── rompedor.md              ataca cada historia para encontrar cómo romperla
+└── relevador.md             releva un proyecto existente, en solo lectura
+```
+
 ## Hoja de ruta
 
 - [x] Diseño del kit: módulos, unidades, métodos y decisiones ([docs/diseno.md](docs/diseno.md))
-- [ ] `estructura.json` con los 12 módulos y el mapa de avance
-- [ ] Skill `/desarrollo`, empezando por el handoff, la UX y la UI
-- [ ] Agente revisor de cada módulo y agente rompedor
-- [ ] Modo adoptar: agente relevador y perfil del proyecto, probado en un proyecto real
+- [x] `estructura.json` con los módulos y el mapa de avance (v0.1)
+- [x] Skill `/desarrollo` con todos los módulos, gates y plantillas (v0.1)
+- [x] Agente revisor de cada módulo y agente rompedor (v0.1)
+- [x] Modo adoptar: agente relevador y plantilla del perfil (v0.1)
+- [ ] Modo adoptar probado en un proyecto real: Turnos 2.0
+- [ ] Vistas del mapa propias del desarrollo: tablero de historias, trazabilidad e hitos
 - [ ] Exportación del producto a `handoff.json` (cambio en el kit de producto)
 - [ ] Primeras fichas de teoría, escritas a medida que aparezcan
 - [ ] Primer producto construido con el kit: resto-qr
+- [ ] Script para armar el caso de portfolio
 
 ## La familia de kits
 
@@ -158,3 +192,7 @@ Así queda la documentación de un producto en su repo de código:
 Se diseñó el 17 dic 2026, al terminar de definir resto-qr con el kit de producto. La pregunta fue qué necesitaría un equipo técnico para tomar ese producto y construirlo sin perder nada en el camino. La respuesta fue este diseño, armado decisión por decisión.
 
 Lo hace [juanxbini2026](https://github.com/juanxbini2026), desarrollador que se formó en Product Management y une las dos partes: definir el producto y construirlo.
+
+## Licencia
+
+[MIT](LICENSE): se puede usar, copiar y adaptar libremente, citando el origen.

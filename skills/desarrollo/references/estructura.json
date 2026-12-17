@@ -1,0 +1,894 @@
+{
+  "_que_es": "La estructura fija del desarrollo de un producto: DR (solo en modo adoptar) y D0 a D11, sus unidades y cómo se encadenan. Los scripts de /producto la leen con KIT_ESTRUCTURA. 'modo': 'adoptar' marca el módulo que solo existe en proyectos existentes. 'rapido': false marca las unidades que el modo rápido saltea. 'teoria' nombra las fichas de references/teoria/<id>.md.",
+  "kit": {
+    "skill": "/desarrollo",
+    "que": "desarrollo",
+    "carpetaRaiz": "docs",
+    "subcarpeta": "desarrollo",
+    "tituloMapa": "Mapa del desarrollo",
+    "sujeto": "El desarrollo",
+    "primerPaso": "el handoff (D0)"
+  },
+  "modulos": [
+    {
+      "id": "dr",
+      "nombre": "DR · Relevamiento",
+      "carpeta": "DR-Relevamiento",
+      "pregunta": "¿Cómo es este proyecto hoy?",
+      "entrega": "Perfil del proyecto y plan de adopción",
+      "niveles": [
+        [
+          {
+            "id": "inventario",
+            "nombre": "Inventario técnico",
+            "def": "Cada repo con su stack y versiones, sus scripts y cómo se levanta, se testea y se despliega.",
+            "archivo": "01-inventario.md"
+          },
+          {
+            "id": "en-curso",
+            "nombre": "Trabajo en curso",
+            "def": "Ramas abiertas y congeladas, worktrees, tramos con bitácora y entregas cercanas: qué no se toca.",
+            "archivo": "02-trabajo-en-curso.md"
+          }
+        ],
+        [
+          {
+            "id": "arq-real",
+            "nombre": "Arquitectura real",
+            "def": "Capas, carpetas, cómo viaja un pedido, si se cumple la regla de dependencia y dónde se conectan las piezas.",
+            "archivo": "03-arquitectura-real.md",
+            "teoria": [
+              "clean-architecture",
+              "c4"
+            ]
+          },
+          {
+            "id": "convenciones",
+            "nombre": "Convenciones",
+            "def": "Nombres, estilo, idioma del código, formato de commits, ramas, PRs y dónde van los docs.",
+            "archivo": "04-convenciones.md"
+          }
+        ],
+        [
+          {
+            "id": "dominio-existente",
+            "nombre": "Dominio existente",
+            "def": "Entidades, tablas, reglas implementadas, vocabulario y estilo del dominio (objetos ricos o funciones puras).",
+            "archivo": "05-dominio-existente.md",
+            "teoria": [
+              "modelo-rico-o-anemico"
+            ]
+          },
+          {
+            "id": "interfaz-existente",
+            "nombre": "Interfaz existente",
+            "def": "Componentes, librería de UI, estilos, tokens implícitos y cómo se piden los datos.",
+            "archivo": "06-interfaz-existente.md",
+            "teoria": [
+              "design-tokens"
+            ]
+          },
+          {
+            "id": "calidad-existente",
+            "nombre": "Calidad existente",
+            "def": "Tests y frameworks, cuántos hay y cuáles fallan, CI y prácticas que ya existen.",
+            "archivo": "07-calidad-existente.md",
+            "teoria": [
+              "piramide-de-tests"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "circuito",
+            "nombre": "Herramientas y circuito de trabajo",
+            "def": "CLAUDE.md, skills, agentes y el circuito con el que el proyecto lleva una funcionalidad de la idea al merge.",
+            "archivo": "08-circuito.md"
+          },
+          {
+            "id": "producto-existente",
+            "nombre": "Producto existente",
+            "def": "Productos del kit de producto, specs o planes por funcionalidad que sirven para el handoff.",
+            "archivo": "09-producto-existente.md"
+          }
+        ],
+        [
+          {
+            "id": "brecha",
+            "nombre": "Brecha y plan de adopción",
+            "def": "Cada pieza del kit: ya existe y se conserva, ya, al tocar o nunca. Queda como ADR-0000.",
+            "archivo": "10-brecha.md",
+            "teoria": [
+              "adopcion-gradual"
+            ]
+          }
+        ]
+      ],
+      "modo": "adoptar"
+    },
+    {
+      "id": "d0",
+      "nombre": "D0 · Handoff",
+      "carpeta": "D0-Handoff",
+      "pregunta": "¿Está listo para construirse?",
+      "entrega": "Definition of Ready",
+      "niveles": [
+        [
+          {
+            "id": "lectura",
+            "nombre": "Lectura técnica",
+            "def": "El producto en una página, mirado por quien lo va a construir: qué, para quién y qué entra en el MVP.",
+            "archivo": "01-lectura-tecnica.md",
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "ids",
+            "nombre": "Inventario de IDs",
+            "def": "Historias, escenarios, requisitos y eventos con un ID estable, en handoff.json.",
+            "archivo": "02-inventario-ids.md",
+            "teoria": [
+              "trazabilidad"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "huecos",
+            "nombre": "Huecos",
+            "def": "Lo que falta definir para construir; vuelve al producto como pregunta abierta.",
+            "archivo": "03-huecos.md"
+          }
+        ],
+        [
+          {
+            "id": "dor",
+            "nombre": "Definition of Ready",
+            "def": "El checklist para que una historia pueda arrancar.",
+            "archivo": "04-definition-of-ready.md",
+            "teoria": [
+              "definition-of-ready"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "d1",
+      "nombre": "D1 · Experiencia (UX)",
+      "carpeta": "D1-Experiencia",
+      "pregunta": "¿Cómo recorre cada persona el producto?",
+      "entrega": "Wireframes validados",
+      "niveles": [
+        [
+          {
+            "id": "flujos",
+            "nombre": "Flujos",
+            "def": "El recorrido de cada actor, paso por paso, por historia.",
+            "archivo": "01-flujos.md",
+            "teoria": [
+              "user-flow"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "mapa-pantallas",
+            "nombre": "Mapa de pantallas",
+            "def": "Qué pantallas hay, cómo se llega a cada una y quién las ve.",
+            "archivo": "02-mapa-pantallas.md",
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "wireframes",
+            "nombre": "Wireframes",
+            "def": "Baja fidelidad, en gris: estructura y contenido, sin estilo.",
+            "archivo": "03-wireframes.md",
+            "teoria": [
+              "wireframe"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "estados",
+            "nombre": "Estados",
+            "def": "Cada pantalla con sus estados de vacío, carga y error, uno por escenario borde.",
+            "archivo": "04-estados.md"
+          },
+          {
+            "id": "textos",
+            "nombre": "Textos de la interfaz",
+            "def": "Botones, avisos y errores escritos para el usuario.",
+            "archivo": "05-textos.md",
+            "teoria": [
+              "microcopy"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "heuristica",
+            "nombre": "Revisión heurística",
+            "def": "Los wireframes contra las 10 heurísticas de usabilidad de Nielsen.",
+            "archivo": "06-revision-heuristica.md",
+            "teoria": [
+              "heuristicas-nielsen"
+            ],
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "prueba-usuarios",
+            "nombre": "Prueba con usuarios",
+            "def": "¿Completan la tarea?, ¿en cuánto tiempo?, ¿dónde dudan?",
+            "archivo": "07-prueba-usuarios.md",
+            "teoria": [
+              "test-usabilidad"
+            ],
+            "rapido": false
+          }
+        ]
+      ]
+    },
+    {
+      "id": "d2",
+      "nombre": "D2 · Interfaz (UI)",
+      "carpeta": "D2-Interfaz",
+      "pregunta": "¿Cómo se ve y con qué piezas se arma?",
+      "entrega": "Figma listo para código",
+      "niveles": [
+        [
+          {
+            "id": "tokens",
+            "nombre": "Tokens",
+            "def": "Color, tipografía, espaciado y radios como variables de Figma, que después pasan al código.",
+            "archivo": "01-tokens.md",
+            "teoria": [
+              "design-tokens"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "componentes",
+            "nombre": "Componentes",
+            "def": "Las piezas con sus variantes y estados; en el código nacen con sus stories.",
+            "archivo": "02-componentes.md",
+            "teoria": [
+              "atomic-design",
+              "storybook"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "pantallas",
+            "nombre": "Pantallas",
+            "def": "Alta fidelidad, mobile first donde el usuario está en el celular.",
+            "archivo": "03-pantallas.md"
+          }
+        ],
+        [
+          {
+            "id": "prototipo",
+            "nombre": "Prototipo",
+            "def": "Navegable, para la demo y la prueba con usuarios.",
+            "archivo": "04-prototipo.md",
+            "rapido": false
+          },
+          {
+            "id": "accesibilidad",
+            "nombre": "Accesibilidad",
+            "def": "Contraste, tamaño de texto y áreas táctiles, contra los requisitos.",
+            "archivo": "05-accesibilidad.md",
+            "teoria": [
+              "wcag",
+              "ley-de-fitts"
+            ],
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "entrega-diseno",
+            "nombre": "Entrega a desarrollo",
+            "def": "Checklist de Figma listo para código, assets y componentes.md (Figma ↔ React).",
+            "archivo": "06-entrega-a-desarrollo.md",
+            "teoria": [
+              "auto-layout-flexbox"
+            ],
+            "rapido": false
+          }
+        ]
+      ]
+    },
+    {
+      "id": "d3",
+      "nombre": "D3 · Arquitectura",
+      "carpeta": "D3-Arquitectura",
+      "pregunta": "¿Con qué y cómo se arma?",
+      "entrega": "Stack y decisiones",
+      "niveles": [
+        [
+          {
+            "id": "drivers",
+            "nombre": "Drivers",
+            "def": "Lo que condiciona la arquitectura: requisitos, presupuesto, equipo y plazos.",
+            "archivo": "01-drivers.md",
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "stack",
+            "nombre": "Stack",
+            "def": "Se parte del stack por defecto (o del real, en modo adoptar) y se anota lo que cambia.",
+            "archivo": "02-stack.md"
+          }
+        ],
+        [
+          {
+            "id": "c4",
+            "nombre": "Contexto y contenedores",
+            "def": "Diagrama C4, niveles 1 y 2.",
+            "archivo": "03-c4.md",
+            "teoria": [
+              "c4"
+            ],
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "arq-frontend",
+            "nombre": "Arquitectura del frontend",
+            "def": "Dónde vive cada tipo de estado, vista separada de la lógica, carpetas.",
+            "archivo": "04-arquitectura-frontend.md",
+            "teoria": [
+              "estado-en-react",
+              "custom-hooks"
+            ],
+            "rapido": false
+          },
+          {
+            "id": "arq-backend",
+            "nombre": "Arquitectura del backend",
+            "def": "Capas, regla de dependencia, carpetas e inyección de dependencias.",
+            "archivo": "05-arquitectura-backend.md",
+            "teoria": [
+              "clean-architecture",
+              "inyeccion-de-dependencias"
+            ],
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "adrs",
+            "nombre": "ADRs",
+            "def": "Una decisión por archivo en adr/, atada a un requisito.",
+            "archivo": "06-adrs.md",
+            "teoria": [
+              "adr"
+            ]
+          },
+          {
+            "id": "spikes",
+            "nombre": "Spikes",
+            "def": "Riesgos técnicos que se prueban antes de comprometerse.",
+            "archivo": "07-spikes.md",
+            "teoria": [
+              "spike"
+            ],
+            "rapido": false
+          }
+        ]
+      ]
+    },
+    {
+      "id": "d4",
+      "nombre": "D4 · Dominio y datos",
+      "carpeta": "D4-Dominio",
+      "pregunta": "¿Qué objetos hay, qué reglas cumplen y qué se guarda?",
+      "entrega": "Modelo del dominio",
+      "niveles": [
+        [
+          {
+            "id": "lenguaje",
+            "nombre": "Lenguaje del dominio",
+            "def": "El mismo nombre en la charla, en las clases y en las tablas.",
+            "archivo": "01-lenguaje.md",
+            "teoria": [
+              "lenguaje-ubicuo"
+            ],
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "crc",
+            "nombre": "Tarjetas CRC",
+            "def": "Cada objeto con su responsabilidad y sus colaboradores, recorridos contra el Gherkin.",
+            "archivo": "02-tarjetas-crc.md",
+            "teoria": [
+              "tarjetas-crc"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "entidades",
+            "nombre": "Entidades y value objects",
+            "def": "Las clases del dominio, sus agregados y el diagrama de clases.",
+            "archivo": "03-entidades.md",
+            "teoria": [
+              "entidad-y-value-object",
+              "agregado"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "invariantes",
+            "nombre": "Invariantes y estados",
+            "def": "Las reglas que nunca se rompen y el ciclo de vida de cada entidad.",
+            "archivo": "04-invariantes.md",
+            "teoria": [
+              "invariante"
+            ]
+          },
+          {
+            "id": "eventos-dominio",
+            "nombre": "Eventos de dominio",
+            "def": "Lo que pasa y a alguien le interesa: de ahí salen el tiempo real y el tracking.",
+            "archivo": "05-eventos-dominio.md",
+            "teoria": [
+              "evento-de-dominio"
+            ],
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "persistencia",
+            "nombre": "Modelo de persistencia",
+            "def": "Tablas y ERD derivados de los objetos, y cómo se pasa de fila a objeto.",
+            "archivo": "06-persistencia.md",
+            "teoria": [
+              "repositorio"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "roles",
+            "nombre": "Roles y permisos",
+            "def": "Quién puede hacer qué.",
+            "archivo": "07-roles.md",
+            "rapido": false
+          },
+          {
+            "id": "privacidad",
+            "nombre": "Privacidad y retención",
+            "def": "Qué no se guarda, qué se anonimiza y cuánto se conserva.",
+            "archivo": "08-privacidad.md",
+            "rapido": false
+          }
+        ]
+      ]
+    },
+    {
+      "id": "d5",
+      "nombre": "D5 · Contratos",
+      "carpeta": "D5-Contratos",
+      "pregunta": "¿Cómo se hablan las partes?",
+      "entrega": "Contratos",
+      "niveles": [
+        [
+          {
+            "id": "api",
+            "nombre": "API",
+            "def": "Endpoints por historia: entrada, salida y permisos (OpenAPI).",
+            "archivo": "01-api.md",
+            "teoria": [
+              "openapi",
+              "dto"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "tiempo-real",
+            "nombre": "Tiempo real",
+            "def": "SSE o WebSocket, si un requisito lo pide.",
+            "archivo": "02-tiempo-real.md",
+            "teoria": [
+              "sse"
+            ],
+            "rapido": false
+          },
+          {
+            "id": "errores",
+            "nombre": "Errores y validaciones",
+            "def": "Códigos de error y los mensajes del Gherkin.",
+            "archivo": "03-errores.md"
+          }
+        ],
+        [
+          {
+            "id": "esquema-eventos",
+            "nombre": "Esquema de eventos",
+            "def": "Nombre, campos y tipos de cada evento de métricas.",
+            "archivo": "04-esquema-eventos.md",
+            "teoria": [
+              "eventos-de-producto"
+            ],
+            "rapido": false
+          },
+          {
+            "id": "integraciones",
+            "nombre": "Integraciones",
+            "def": "Servicios externos: qué se usa, límites y qué pasa si se caen.",
+            "archivo": "05-integraciones.md",
+            "rapido": false
+          }
+        ]
+      ]
+    },
+    {
+      "id": "d6",
+      "nombre": "D6 · Calidad",
+      "carpeta": "D6-Calidad",
+      "pregunta": "¿Cómo sé que funciona?",
+      "entrega": "Plan de tests",
+      "niveles": [
+        [
+          {
+            "id": "estrategia-tests",
+            "nombre": "Estrategia de tests",
+            "def": "Qué se prueba en cada nivel: unitario, integración y punta a punta.",
+            "archivo": "01-estrategia.md",
+            "teoria": [
+              "piramide-de-tests"
+            ],
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "aceptacion",
+            "nombre": "Tests de aceptación",
+            "def": "Cada escenario Gherkin es un test, escrito antes del código por quien no ve el código.",
+            "archivo": "02-aceptacion.md",
+            "teoria": [
+              "tdd",
+              "test-espejo"
+            ]
+          },
+          {
+            "id": "no-funcionales",
+            "nombre": "Tests no funcionales",
+            "def": "Cada requisito medible es una prueba con su número.",
+            "archivo": "03-no-funcionales.md",
+            "rapido": false
+          },
+          {
+            "id": "componentes-tests",
+            "nombre": "Tests de componentes",
+            "def": "Las stories como tests de interacción, accesibilidad y visuales.",
+            "archivo": "04-componentes.md",
+            "teoria": [
+              "storybook"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "ataques",
+            "nombre": "Ataques",
+            "def": "La lista del rompedor para este producto: límites, datos inválidos, permisos, tiempo, concurrencia, red y seguridad.",
+            "archivo": "05-ataques.md",
+            "teoria": [
+              "valores-limite"
+            ]
+          },
+          {
+            "id": "propiedades",
+            "nombre": "Pruebas de propiedades",
+            "def": "Las reglas del dominio probadas con cientos de datos al azar.",
+            "archivo": "06-propiedades.md",
+            "teoria": [
+              "property-based-testing"
+            ],
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "mutacion",
+            "nombre": "Mutation testing",
+            "def": "Herramienta, dónde se corre y el umbral mínimo (por defecto 80% en el dominio).",
+            "archivo": "07-mutacion.md",
+            "teoria": [
+              "mutation-testing"
+            ]
+          },
+          {
+            "id": "datos-prueba",
+            "nombre": "Datos de prueba",
+            "def": "Seeds y fixtures con casos de vacío, error y carga.",
+            "archivo": "08-datos-prueba.md",
+            "teoria": [
+              "fakes-y-mocks"
+            ],
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "dod",
+            "nombre": "Definition of Done",
+            "def": "El checklist para dar una historia por terminada.",
+            "archivo": "09-definition-of-done.md",
+            "teoria": [
+              "definition-of-done"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "d7",
+      "nombre": "D7 · Plan de construcción",
+      "carpeta": "D7-Plan",
+      "pregunta": "¿En qué orden y en qué pedazos?",
+      "entrega": "Plan e hitos",
+      "niveles": [
+        [
+          {
+            "id": "esqueleto",
+            "nombre": "Esqueleto andante",
+            "def": "El recorrido mínimo de punta a punta, desplegado, con tests, Storybook y CI.",
+            "archivo": "01-esqueleto-andante.md",
+            "teoria": [
+              "walking-skeleton"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "cortes",
+            "nombre": "Cortes verticales",
+            "def": "Cada historia partida en tareas que atraviesan todas las capas.",
+            "archivo": "02-cortes-verticales.md",
+            "teoria": [
+              "corte-vertical"
+            ],
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "orden",
+            "nombre": "Orden",
+            "def": "Secuencia según dependencias y riesgo.",
+            "archivo": "03-orden.md"
+          }
+        ],
+        [
+          {
+            "id": "hitos",
+            "nombre": "Hitos",
+            "def": "Iteraciones que terminan en una demo, con su evidencia para el portfolio.",
+            "archivo": "04-hitos.md",
+            "teoria": [
+              "semver"
+            ],
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "tablero",
+            "nombre": "Tablero",
+            "def": "Las tareas a /tablero o a Jira.",
+            "archivo": "05-tablero.md",
+            "rapido": false
+          }
+        ]
+      ]
+    },
+    {
+      "id": "d8",
+      "nombre": "D8 · Construcción",
+      "carpeta": "D8-Construccion",
+      "pregunta": "¿Cómo se construye cada historia?",
+      "entrega": "Historias terminadas",
+      "niveles": [
+        [
+          {
+            "id": "historias",
+            "nombre": "Historias",
+            "def": "El índice de las historias con el estado de sus 7 pasos. Cada historia tiene su archivo H#-<slug>.md.",
+            "archivo": "00-historias.md"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "d9",
+      "nombre": "D9 · Instrumentación",
+      "carpeta": "D9-Instrumentacion",
+      "pregunta": "¿Se mide lo que hay que medir?",
+      "entrega": "Métricas reales",
+      "niveles": [
+        [
+          {
+            "id": "cobertura-eventos",
+            "nombre": "Cobertura de eventos",
+            "def": "Cada evento del esquema con la historia que lo emite.",
+            "archivo": "01-cobertura-eventos.md"
+          }
+        ],
+        [
+          {
+            "id": "verificacion-eventos",
+            "nombre": "Verificación",
+            "def": "Cada evento llega con sus campos.",
+            "archivo": "02-verificacion.md",
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "tablero-metricas",
+            "nombre": "Tablero de métricas",
+            "def": "North Star, funnel, KPIs y guardias con datos reales.",
+            "archivo": "03-tablero-metricas.md",
+            "rapido": false
+          }
+        ]
+      ]
+    },
+    {
+      "id": "d10",
+      "nombre": "D10 · Entrega y operación",
+      "carpeta": "D10-Entrega",
+      "pregunta": "¿Cómo llega a producción y cómo se cuida?",
+      "entrega": "Producción",
+      "niveles": [
+        [
+          {
+            "id": "entornos",
+            "nombre": "Entornos",
+            "def": "Desarrollo, staging y producción, con sus variables.",
+            "archivo": "01-entornos.md"
+          }
+        ],
+        [
+          {
+            "id": "ci-cd",
+            "nombre": "CI/CD",
+            "def": "Qué corre en cada push (por defecto GitHub Actions) y cómo se despliega.",
+            "archivo": "02-ci-cd.md",
+            "teoria": [
+              "ci-cd"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "flags",
+            "nombre": "Feature flags y piloto",
+            "def": "Quién ve qué durante el piloto (por defecto una tabla propia).",
+            "archivo": "03-flags.md",
+            "teoria": [
+              "feature-flags"
+            ],
+            "rapido": false
+          },
+          {
+            "id": "monitoreo",
+            "nombre": "Monitoreo y alertas",
+            "def": "Requisitos y guardias vigilados (por defecto /health, monitor externo y logs).",
+            "archivo": "04-monitoreo.md",
+            "teoria": [
+              "observabilidad"
+            ],
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "runbook",
+            "nombre": "Runbook",
+            "def": "Qué hacer cuando algo se rompe.",
+            "archivo": "05-runbook.md"
+          }
+        ],
+        [
+          {
+            "id": "auditoria",
+            "nombre": "Auditoría previa",
+            "def": "Seguridad y revisión externa antes de abrirlo a usuarios.",
+            "archivo": "06-auditoria.md",
+            "rapido": false
+          }
+        ]
+      ]
+    },
+    {
+      "id": "d11",
+      "nombre": "D11 · Aprendizaje",
+      "carpeta": "D11-Aprendizaje",
+      "pregunta": "¿Funcionó?",
+      "entrega": "Resultados y caso",
+      "niveles": [
+        [
+          {
+            "id": "go-no-go",
+            "nombre": "Go / no-go",
+            "def": "Checklist de lanzamiento.",
+            "archivo": "01-go-no-go.md",
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "resultados",
+            "nombre": "Resultados",
+            "def": "Métricas reales contra los umbrales.",
+            "archivo": "02-resultados.md"
+          },
+          {
+            "id": "experiencia-real",
+            "nombre": "Experiencia real",
+            "def": "Cómo lo vivieron los usuarios: datos y charlas cortas.",
+            "archivo": "03-experiencia-real.md",
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "deuda",
+            "nombre": "Deuda técnica",
+            "def": "Lo pendiente a propósito y cuándo se paga.",
+            "archivo": "04-deuda.md",
+            "teoria": [
+              "deuda-tecnica"
+            ],
+            "rapido": false
+          },
+          {
+            "id": "retro",
+            "nombre": "Retro",
+            "def": "Qué salió bien y qué se cambia en el proceso.",
+            "archivo": "05-retro.md",
+            "rapido": false
+          }
+        ],
+        [
+          {
+            "id": "vuelta-producto",
+            "nombre": "Vuelta al producto",
+            "def": "Lo aprendido, a la bitácora del producto.",
+            "archivo": "06-vuelta-al-producto.md"
+          }
+        ],
+        [
+          {
+            "id": "portfolio",
+            "nombre": "Caso de portfolio",
+            "def": "El producto contado para mostrarlo.",
+            "archivo": "07-portfolio.md"
+          }
+        ]
+      ]
+    }
+  ]
+}
