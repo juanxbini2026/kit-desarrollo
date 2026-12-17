@@ -57,11 +57,69 @@ _Decidido el 2026-12-17._ Igual que en el kit de producto. El **modo rápido** e
 
 Lo que **nunca** se recorta: la trazabilidad, los tests de aceptación, las stories de cada componente y los 7 pasos de cada historia.
 
+## Proyectos que ya existen: modo adoptar
+
+_Agregado el 2026-12-17._ El kit tiene que servir también en un proyecto con historia, como Turnos 2.0: con su arquitectura, sus estilos, sus componentes, sus convenciones y hasta sus propios agentes. Se entra en **modo adoptar**, con la misma regla que `/iniciar`: **lo que existe manda**.
+
+**La regla de fondo: el proyecto manda en el cómo; el kit manda en el paso a paso.**
+- **Del proyecto se respeta** todo lo que define cómo se escribe: carpetas, nombres, librerías, estilos, componentes, patrones, formato de commits y ramas, dónde vive la documentación.
+- **Del kit no se negocia** el método: trazabilidad, historia por historia con sus 7 pasos, test en rojo escrito por quien no ve el código, rompedor, fichas de diseño técnico, gates y aprobación de Juan.
+- Si algo del proyecto choca con el método (por ejemplo, no hay tests), no se fuerza: se decide con un ADR si se adopta ya, al tocar o nunca.
+
+### DR · Relevamiento — ¿Cómo es este proyecto hoy?
+
+Un módulo que solo existe en modo adoptar y va **antes del D0**. Es de solo lectura: describe, no juzga ni cambia nada. Lo hace un agente nuevo, `relevador`, apoyado en scripts que sacan lo mecánico (dependencias, árbol de carpetas, rutas, migraciones, colores y tipografías usados en el CSS).
+
+| # | Unidad | Qué releva | Para qué lo usa el kit |
+|---|---|---|---|
+| 1 | Inventario técnico | Stack y versiones, scripts, cómo se levanta, se testea y se despliega | D3 · stack: se parte de lo real, no del stack por defecto |
+| 2 | Arquitectura real | Capas, carpetas, cómo viaja un pedido de punta a punta, qué depende de qué. Diagrama C4 generado | D3 · las fichas y la implementación siguen esta forma |
+| 3 | Convenciones | Nombres, estilo de código, formato de commits, ramas, PRs, dónde van los docs | Todo lo que el kit escribe usa estas convenciones |
+| 4 | Dominio existente | Entidades, tablas, reglas ya implementadas y su vocabulario | D4 · las tarjetas CRC nuevas conviven con los objetos que ya existen |
+| 5 | Interfaz existente | Componentes, librería de UI, forma de escribir estilos, **tokens implícitos** (los colores, tipografías y espaciados que se repiten) | D2 · los diseños nuevos se parecen a lo que ya hay |
+| 6 | Calidad existente | Tests, frameworks, cobertura y **mutación inicial**, CI | D6 · se parte de la línea de base, no de cero |
+| 7 | Herramientas de Claude | `CLAUDE.md`, skills, agentes, hooks y memoria del proyecto | Los agentes del proyecto hacen el trabajo; el kit pone los pasos |
+| 8 | Brecha y plan de adopción | Pieza por pieza del kit: ¿existe algo que la cubra?, ¿se adopta ya, al tocar o nunca? | Queda como el **ADR-0000 · Adopción del kit** |
+
+**Lo que deja:** `docs/desarrollo/perfil.md` (para leer) y `perfil.json` (para la skill). **Toda unidad del kit lee el perfil antes de proponer**: así una ficha de componente usa la librería de UI del proyecto, un caso de uso sigue la forma de los que ya existen y un commit respeta el formato del repo.
+
+**El perfil se mantiene vivo.** Se vuelve a relevar al empezar una etapa grande o cuando el código se aleja de lo que dice (por ejemplo, entró una librería nueva). El relevador muestra la diferencia y Juan aprueba.
+
+### Adopción gradual: nunca una reescritura
+
+| Ritmo | Qué entra | Ejemplo |
+|---|---|---|
+| **Ya** | El método para todo lo nuevo: cada historia nueva hace sus 7 pasos | La próxima funcionalidad de Turnos 2.0 entra con test en rojo y rompedor |
+| **Al tocar** | Lo que el kit pide sobre código existente, solo donde una historia lo toca (la regla del boy scout: dejarlo un poco mejor de lo que estaba) | Un componente viejo que se modifica suma sus stories; una clase que se toca suma su ficha |
+| **Nunca, o por decisión** | Lo que no conviene cambiar | Si el proyecto usa otra herramienta de tests que funciona, se queda |
+
+Reglas:
+- **No se reformatea ni se refactoriza** código que ninguna historia toca.
+- **Las convenciones del proyecto ganan** sobre las del kit. La estructura `docs/desarrollo/` se acomoda donde el proyecto ya guarda sus docs; si ya hay specs (por ejemplo `backend/docs/` de `spec-analyst` en Turnos 2.0), se enlazan, no se duplican.
+- **Los umbrales aplican al código nuevo.** El mutation testing se mide sobre lo que entra; la línea de base del relevamiento muestra cómo mejora el resto con el tiempo (y es material de portfolio).
+- **El momento importa**: si el proyecto tiene una entrega cerca, se adopta lo mínimo ahora y el resto después.
+
+### Agentes del proyecto y del kit
+
+Si el proyecto ya tiene agentes propios (Turnos 2.0 tiene `orchestrator`, `spec-analyst`, `backend-dev`, `ui-builder`, `qa`, `test-writer`, `code-reviewer` y `data-analyst`), **ellos hacen el trabajo** porque conocen el proyecto. El kit les pasa los pasos y las fichas. Solo se suman los agentes del kit que no tienen equivalente (por ejemplo, `rompedor` y `revisor-desarrollo`). El mapa de equivalencias queda en el perfil.
+
+### Producto en un proyecto existente
+
+Un proyecto existente puede no tener su producto definido con el kit de producto. No hace falta definirlo entero: cada funcionalidad nueva pasa por `/producto` en modo **funcionalidad** (que ya existe en ese kit) y en modo rápido. Eso alcanza para el handoff de esa funcionalidad.
+
+### Herramientas que ya existen y se reusan
+- **`panel-componentes`**: ya cataloga los componentes de un proyecto React con su ficha y un mock visual. Alimenta la unidad 5.
+- **`panel-agentes`**: ya inventaría agentes, skills y configuración de Claude. Alimenta la unidad 7.
+- **`Explore`**: búsquedas amplias de solo lectura cuando el proyecto es grande.
+- **`auditor-externo`**: no releva, juzga. Puede usarse después del relevamiento para una opinión independiente de la arquitectura.
+
 ## Módulos y unidades
 
 Cada módulo es una carpeta y cada unidad es un archivo, con el mismo formato del kit de producto. Los niveles van de arriba hacia abajo: cada unidad sale de la anterior.
 
 ### D0 · Handoff — ¿Está listo para construirse?
+Empieza preguntando si el proyecto es **nuevo** o **existente**. Si es existente, antes va el DR · Relevamiento (ver «Proyectos que ya existen»).
+
 | # | Unidad | Qué es | Sale del producto |
 |---|---|---|---|
 | 1 | Lectura técnica | El producto en una página, mirado por quien lo va a construir: qué, para quién, qué entra en el MVP | M1 · línea, M5 · must, M6 · alcance |
@@ -86,7 +144,7 @@ Puede avanzar en paralelo con la arquitectura y los datos (D3 y D4). Lo que sale
 
 | # | Unidad | Qué es | Sale del producto |
 |---|---|---|---|
-| 1 | Tokens | Color, tipografía, espaciado y radios, como variables de Figma; después pasan al código | Identidad del producto |
+| 1 | Tokens | Color, tipografía, espaciado y radios, como variables de Figma; después pasan al código. En un proyecto existente salen al revés: de los tokens implícitos que encontró el relevamiento | Identidad del producto, DR · interfaz existente |
 | 2 | Componentes | Botones, tarjetas, campos y avisos, con sus variantes y estados. En el código, cada uno nace con sus stories en Storybook | D1 · wireframes |
 | 3 | Pantallas | Alta fidelidad, mobile first donde el usuario está en el celular | D1 · wireframes |
 | 4 | Prototipo | Navegable, para la demo al cliente y para la prueba con usuarios | — |
@@ -497,8 +555,8 @@ _Agregado el 2026-12-17._ El producto terminado también se **muestra**: a un cl
 ## Piezas
 
 - **Skill `/desarrollo`**: la orquestadora. Reusa los scripts del kit de producto (`crear-producto.js` y `mapa-producto.js` ya leen otra estructura con `KIT_ESTRUCTURA`), con su propio `estructura.json`.
-- **Agentes**: se generalizan los de Turnos 2.0 (`spec-analyst`, `orchestrator`, `backend-dev`, `ui-builder`, `qa`, `code-reviewer`, `seguridad`, `auditor-externo`). Se suman dos: `revisor-desarrollo`, que mira cada módulo contra su gate, y `rompedor`, que ataca cada historia implementada. `qa` pasa a ser el único autor de los tests, sin ver el código.
-- **Scripts nuevos**: `exportar-handoff.js` (producto → `handoff.json`) y la matriz de trazabilidad en el mapa.
+- **Agentes**: se generalizan los de Turnos 2.0 (`spec-analyst`, `orchestrator`, `backend-dev`, `ui-builder`, `qa`, `code-reviewer`, `seguridad`, `auditor-externo`). Se suman tres: `revisor-desarrollo`, que mira cada módulo contra su gate, `rompedor`, que ataca cada historia implementada, y `relevador`, que en modo adoptar describe el proyecto existente. `qa` pasa a ser el único autor de los tests, sin ver el código.
+- **Scripts nuevos**: `exportar-handoff.js` (producto → `handoff.json`), la matriz de trazabilidad en el mapa y los de relevamiento (dependencias, carpetas, rutas, migraciones y tokens implícitos del CSS).
 
 ## Cambios que pide en el kit de producto
 1. Un ID estable en cada escenario Gherkin (por ejemplo `H4-E3`).

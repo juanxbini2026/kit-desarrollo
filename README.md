@@ -36,12 +36,15 @@ flowchart LR
 
 **5. Aprender mientras se construye.** Cada concepto nuevo (un ADR, un value object, una actualización optimista) se explica en el momento en que se usa: qué es, cómo se aplica a este producto y un ejemplo. La biblioteca de fichas de teoría crece con cada producto.
 
-**6. El portfolio se arma solo.** Cada hito guarda capturas y un GIF, y las decisiones importantes se marcan al escribirlas. Al final, el caso del producto (problema, validación, diseño, arquitectura y resultados) se junta desde lo que ya existe.
+**6. Proyectos nuevos o existentes.** En un proyecto que ya existe, un agente **relevador** lee primero cómo es: arquitectura, convenciones, dominio, componentes, estilos, tests y los agentes propios del proyecto. Con eso, **el proyecto manda en el cómo y el kit manda en el paso a paso**: lo nuevo entra con el método completo, lo existente mejora solo donde una historia lo toca, y nunca se reescribe nada de golpe.
+
+**7. El portfolio se arma solo.** Cada hito guarda capturas y un GIF, y las decisiones importantes se marcan al escribirlas. Al final, el caso del producto (problema, validación, diseño, arquitectura y resultados) se junta desde lo que ya existe.
 
 ## Los 12 módulos
 
 | Módulo | Pregunta que responde | Lo que deja |
 |---|---|---|
+| DR · Relevamiento _(solo en proyectos existentes)_ | ¿Cómo es este proyecto hoy? | El perfil del proyecto y el plan de adopción del kit |
 | D0 · Handoff | ¿El producto está listo para construirse? | Inventario de IDs, huecos y Definition of Ready |
 | D1 · Experiencia (UX) | ¿Cómo recorre cada persona el producto? | Flujos, wireframes, estados, textos y prueba con usuarios |
 | D2 · Interfaz (UI) | ¿Cómo se ve y con qué piezas se arma? | Tokens, componentes, pantallas y prototipo en Figma |
@@ -137,6 +140,7 @@ Así queda la documentación de un producto en su repo de código:
 - [ ] `estructura.json` con los 12 módulos y el mapa de avance
 - [ ] Skill `/desarrollo`, empezando por el handoff, la UX y la UI
 - [ ] Agente revisor de cada módulo y agente rompedor
+- [ ] Modo adoptar: agente relevador y perfil del proyecto, probado en un proyecto real
 - [ ] Exportación del producto a `handoff.json` (cambio en el kit de producto)
 - [ ] Primeras fichas de teoría, escritas a medida que aparezcan
 - [ ] Primer producto construido con el kit: resto-qr
