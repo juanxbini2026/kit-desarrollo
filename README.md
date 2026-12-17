@@ -2,6 +2,8 @@
 
 Un método para llevar un producto **de la definición al código funcionando** con Claude Code, módulo por módulo, sin perder el hilo entre lo que se pidió y lo que se construyó.
 
+Es una extensión del **[kit de producto](https://github.com/juanxbini2026/kit-producto)**: arranca donde ese kit termina, con el producto ya definido.
+
 > **Estado: en diseño.** Este repo tiene hoy el [diseño completo del kit](docs/diseno.md). La skill, el agente revisor y los scripts se construyen a continuación (ver [Hoja de ruta](#hoja-de-ruta)).
 
 ## Por qué existe
