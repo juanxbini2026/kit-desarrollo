@@ -68,20 +68,28 @@ _Agregado el 2026-12-17._ El kit tiene que servir también en un proyecto con hi
 
 ### DR · Relevamiento — ¿Cómo es este proyecto hoy?
 
-Un módulo que solo existe en modo adoptar y va **antes del D0**. Es de solo lectura: describe, no juzga ni cambia nada. Lo hace un agente nuevo, `relevador`, apoyado en scripts que sacan lo mecánico (dependencias, árbol de carpetas, rutas, migraciones, colores y tipografías usados en el CSS).
+Un módulo que solo existe en modo adoptar y va **antes del D0**. Es de solo lectura: describe, no juzga ni cambia nada. Lo hace un agente nuevo, `relevador`, apoyado en scripts que sacan lo mecánico (dependencias, árbol de carpetas, rutas, migraciones, regla de dependencia, colores y tipografías usados en el CSS, estilo de los commits). **Empieza siempre por el `CLAUDE.md` del proyecto**: en la prueba resolvió más de la mitad del relevamiento.
+
+_Validado con una prueba sobre Turnos 2.0 el 17/12/2026: las unidades 2, 9 y las reglas de abajo salen de esa prueba._
 
 | # | Unidad | Qué releva | Para qué lo usa el kit |
 |---|---|---|---|
-| 1 | Inventario técnico | Stack y versiones, scripts, cómo se levanta, se testea y se despliega | D3 · stack: se parte de lo real, no del stack por defecto |
-| 2 | Arquitectura real | Capas, carpetas, cómo viaja un pedido de punta a punta, qué depende de qué. Diagrama C4 generado | D3 · las fichas y la implementación siguen esta forma |
-| 3 | Convenciones | Nombres, estilo de código, formato de commits, ramas, PRs, dónde van los docs | Todo lo que el kit escribe usa estas convenciones |
-| 4 | Dominio existente | Entidades, tablas, reglas ya implementadas y su vocabulario | D4 · las tarjetas CRC nuevas conviven con los objetos que ya existen |
-| 5 | Interfaz existente | Componentes, librería de UI, forma de escribir estilos, **tokens implícitos** (los colores, tipografías y espaciados que se repiten) | D2 · los diseños nuevos se parecen a lo que ya hay |
-| 6 | Calidad existente | Tests, frameworks, cobertura y **mutación inicial**, CI | D6 · se parte de la línea de base, no de cero |
-| 7 | Herramientas de Claude | `CLAUDE.md`, skills, agentes, hooks y memoria del proyecto | Los agentes del proyecto hacen el trabajo; el kit pone los pasos |
-| 8 | Brecha y plan de adopción | Pieza por pieza del kit: ¿existe algo que la cubra?, ¿se adopta ya, al tocar o nunca? | Queda como el **ADR-0000 · Adopción del kit** |
+| 1 | Inventario técnico | **Cada repo** con su stack y versiones, sus scripts y cómo se levanta, se testea y se despliega (puede haber varios repos y despliegues separados) | D3 · se parte de lo real, no del stack por defecto |
+| 2 | Trabajo en curso | Ramas abiertas y congeladas, worktrees, tramos con bitácora, entregas cercanas | Qué no se toca y cuándo conviene adoptar |
+| 3 | Arquitectura real | Capas, carpetas, cómo viaja un pedido de punta a punta, si se cumple la regla de dependencia y dónde se conectan las piezas. Diagrama C4 generado | D3 · las fichas y la implementación siguen esta forma |
+| 4 | Convenciones | Nombres, estilo de código, idioma del código y de los comentarios, formato de commits, ramas, PRs, dónde van los docs | Todo lo que el kit escribe usa estas convenciones |
+| 5 | Dominio existente | Entidades, tablas, reglas ya implementadas, su vocabulario y **el estilo del dominio**: objetos con comportamiento, o datos más servicios de dominio con funciones puras | D4 · lo nuevo sigue el estilo del proyecto (ver «Del producto a los objetos») |
+| 6 | Interfaz existente | Componentes, librería de UI, forma de escribir estilos, **tokens implícitos** (los colores, tipografías y espaciados que se repiten), cómo se piden los datos | D2 · los diseños nuevos se parecen a lo que ya hay |
+| 7 | Calidad existente | Tests y frameworks, cuántos hay, cuáles fallan desde antes, CI y **las prácticas que ya existen** (por ejemplo, casos de prueba escritos desde la spec) | D6 · se parte de lo que hay |
+| 8 | Herramientas de Claude y circuito de trabajo | `CLAUDE.md`, skills, agentes, hooks y memoria, y sobre todo **el circuito con el que el proyecto lleva una funcionalidad** de la idea al merge | El kit se mete dentro de ese circuito (ver abajo) |
+| 9 | Producto existente | Si hay productos definidos con el kit de producto, specs o planes por funcionalidad | D0 · el handoff parte de ahí |
+| 10 | Brecha y plan de adopción | Pieza por pieza del kit: ¿ya existe y se conserva?, ¿se adopta ya, al tocar o nunca? | Queda como el **ADR-0000 · Adopción del kit** |
 
-**Lo que deja:** `docs/desarrollo/perfil.md` (para leer) y `perfil.json` (para la skill). **Toda unidad del kit lee el perfil antes de proponer**: así una ficha de componente usa la librería de UI del proyecto, un caso de uso sigue la forma de los que ya existen y un commit respeta el formato del repo.
+**Mediciones con permiso.** La cobertura y la mutación inicial no entran en el relevamiento, porque exigen instalar herramientas o levantar una base de test, y eso ya no es solo lectura. Son un paso aparte y opcional: el relevador dice qué hace falta instalar o correr, y Juan aprueba antes.
+
+**Archivos sensibles.** El relevador **no abre** archivos de secretos, tokens, `.env`, volcados de base de datos ni backups. Solo los **señala** en el perfil (dónde están y si quedan fuera de git), para que Juan decida.
+
+**Lo que deja:** `perfil.md` (para leer) y `perfil.json` (para la skill), con una sección por repo si hay varios. **Toda unidad del kit lee el perfil antes de proponer**: así una ficha de componente usa la librería de UI del proyecto, un caso de uso sigue la forma de los que ya existen y un commit respeta el formato del repo.
 
 **El perfil se mantiene vivo.** Se vuelve a relevar al empezar una etapa grande o cuando el código se aleja de lo que dice (por ejemplo, entró una librería nueva). El relevador muestra la diferencia y Juan aprueba.
 
@@ -89,27 +97,35 @@ Un módulo que solo existe en modo adoptar y va **antes del D0**. Es de solo lec
 
 | Ritmo | Qué entra | Ejemplo |
 |---|---|---|
-| **Ya** | El método para todo lo nuevo: cada historia nueva hace sus 7 pasos | La próxima funcionalidad de Turnos 2.0 entra con test en rojo y rompedor |
-| **Al tocar** | Lo que el kit pide sobre código existente, solo donde una historia lo toca (la regla del boy scout: dejarlo un poco mejor de lo que estaba) | Un componente viejo que se modifica suma sus stories; una clase que se toca suma su ficha |
-| **Nunca, o por decisión** | Lo que no conviene cambiar | Si el proyecto usa otra herramienta de tests que funciona, se queda |
+| **Ya existe: se conserva** | Lo que el proyecto ya hace y cumple el propósito de una pieza del kit. Se usa **con su nombre y su formato**, no se duplica | Un proyecto que ya escribe sus casos de prueba desde la spec sin mirar el código: esa es su versión del «test en rojo» |
+| **Ya** | Lo que falta, para todo lo nuevo | El rompedor y el mutation testing sobre el código nuevo |
+| **Al tocar** | Lo que el kit pide sobre código existente, solo donde una historia lo toca (la regla del boy scout: dejarlo un poco mejor de lo que estaba) | Un componente que se modifica suma sus stories; los tokens implícitos pasan al tema con la primera pantalla nueva |
+| **Nunca, o por decisión** | Lo que no conviene cambiar | Una librería de datos propia que funciona, un despliegue en dos servicios, la forma de conectar las piezas |
 
 Reglas:
 - **No se reformatea ni se refactoriza** código que ninguna historia toca.
-- **Las convenciones del proyecto ganan** sobre las del kit. La estructura `docs/desarrollo/` se acomoda donde el proyecto ya guarda sus docs; si ya hay specs (por ejemplo `backend/docs/` de `spec-analyst` en Turnos 2.0), se enlazan, no se duplican.
-- **Los umbrales aplican al código nuevo.** El mutation testing se mide sobre lo que entra; la línea de base del relevamiento muestra cómo mejora el resto con el tiempo (y es material de portfolio).
+- **Las convenciones del proyecto ganan** sobre las del kit. Los docs del kit se escriben **en el lugar y con el formato** donde el proyecto ya guarda los suyos (por ejemplo, spec, plan y casos de QA por funcionalidad); `docs/desarrollo/` solo se crea para lo que no tiene lugar.
+- **Lo que está en curso no se toca**: ramas congeladas, tramos a mitad de camino y worktrees quedan como están.
+- **Los umbrales aplican al código nuevo.** La línea de base (si se midió) muestra cómo mejora el resto con el tiempo, y es material de portfolio.
 - **El momento importa**: si el proyecto tiene una entrega cerca, se adopta lo mínimo ahora y el resto después.
 
-### Agentes del proyecto y del kit
+### El kit se mete dentro del circuito del proyecto
 
-Si el proyecto ya tiene agentes propios (Turnos 2.0 tiene `orchestrator`, `spec-analyst`, `backend-dev`, `ui-builder`, `qa`, `test-writer`, `code-reviewer` y `data-analyst`), **ellos hacen el trabajo** porque conocen el proyecto. El kit les pasa los pasos y las fichas. Solo se suman los agentes del kit que no tienen equivalente (por ejemplo, `rompedor` y `revisor-desarrollo`). El mapa de equivalencias queda en el perfil.
+Si el proyecto ya tiene su circuito para llevar una funcionalidad de la idea al merge (skills propias, agentes, planes con bitácora), el kit **no corre al lado: se mete adentro**.
+1. **Se mapean los 7 pasos** de la historia sobre el circuito existente: qué skill o agente del proyecto ya cubre cada paso.
+2. **Lo que falta se suma como un paso más dentro de esas skills**, no como una skill paralela. Por ejemplo, el rompedor entra después de los tests del proyecto y antes de su code review.
+3. **Los agentes del proyecto hacen el trabajo**, porque conocen el código. El kit les pasa los pasos y las fichas, y solo suma los agentes que no tienen equivalente (`rompedor`, `revisor-desarrollo`).
+4. Modificar una skill del proyecto es un cambio en el proyecto: **se propone y Juan lo aprueba**, como cualquier otro.
+
+El mapa de equivalencias (paso del kit → pieza del proyecto) queda en el perfil.
 
 ### Producto en un proyecto existente
 
-Un proyecto existente puede no tener su producto definido con el kit de producto. No hace falta definirlo entero: cada funcionalidad nueva pasa por `/producto` en modo **funcionalidad** (que ya existe en ese kit) y en modo rápido. Eso alcanza para el handoff de esa funcionalidad.
+Si el proyecto ya tiene productos definidos con el kit de producto, o specs por funcionalidad, el handoff parte de ahí (unidad 9). Si no, no hace falta definir el producto entero: cada funcionalidad nueva pasa por `/producto` en modo **funcionalidad** y en modo rápido. Eso alcanza para el handoff de esa funcionalidad.
 
 ### Herramientas que ya existen y se reusan
-- **`panel-componentes`**: ya cataloga los componentes de un proyecto React con su ficha y un mock visual. Alimenta la unidad 5.
-- **`panel-agentes`**: ya inventaría agentes, skills y configuración de Claude. Alimenta la unidad 7.
+- **`panel-componentes`**: ya cataloga los componentes de un proyecto React con su ficha y un mock visual. Alimenta la unidad 6.
+- **`panel-agentes`**: ya inventaría agentes, skills y configuración de Claude. Alimenta la unidad 8.
 - **`Explore`**: búsquedas amplias de solo lectura cuando el proyecto es grande.
 - **`auditor-externo`**: no releva, juzga. Puede usarse después del relevamiento para una opinión independiente de la arquitectura.
 
@@ -364,6 +380,12 @@ La UX (experiencia de usuario) no es solo cómo se siente el usuario: es **si pu
 
 ## Del producto a los objetos (backend con POO y Clean Architecture)
 
+**El principio** (no se negocia): las reglas del negocio viven **en el dominio**, se pueden **testear sin base de datos ni framework**, y nunca terminan sueltas en un controlador o escondidas en el SQL. Hay **dos estilos válidos** para cumplirlo:
+- **Objetos con comportamiento** (POO rica): la entidad sabe hacer y se protege sola. Es el estilo **por defecto** en un producto nuevo, y el que se describe abajo.
+- **Datos más servicios de dominio**: las entidades son formas de datos y las reglas viven en funciones puras y máquinas de estados del dominio. Es igual de válido; en modo adoptar se respeta si el proyecto ya lo usa.
+
+Lo que no vale en ninguno de los dos: reglas en el controlador, en la pantalla o solo en el SQL.
+
 Es el método equivalente a «De Figma a React», del lado del servidor. Los objetos salen del producto (historias, Gherkin y reglas), no de las tablas. Se diseña **de adentro hacia afuera**: primero el dominio, después los casos de uso y al final la base de datos y la API.
 
 **Las capas** (la regla de dependencia: cada capa conoce solo a las de adentro, nunca a las de afuera):
@@ -379,7 +401,7 @@ Es el método equivalente a «De Figma a React», del lado del servidor. Los obj
 1. **Lenguaje del dominio.** Se acuerdan los nombres: «plato», «agotar», «puesto» se llaman igual en la charla, en las clases y en las tablas.
 2. **Tarjetas CRC.** Por cada objeto candidato: nombre, responsabilidades (qué sabe y qué hace) y colaboradores (a quién necesita). Se recorren las historias en voz alta con las tarjetas. Si un objeto hace demasiado, se parte; si no hace nada, sobra.
 3. **Entidades y value objects.** La **entidad** tiene identidad y cambia con el tiempo (`Plato`). El **value object** es un valor sin identidad, inmutable y que se valida al crearse (`Precio` no puede ser negativo; `Motivo` es uno de una lista). Un **agregado** es el grupo que se guarda y se modifica junto, con una entidad raíz.
-4. **Comportamiento en los objetos, no afuera.** Las reglas viven en la entidad: `plato.agotar(motivo, puesto, ahora)` y no un `plato.estado = 'agotado'` suelto en el controlador. Un objeto que solo tiene getters y setters («modelo anémico») es una señal de alarma.
+4. **Comportamiento en los objetos, no afuera.** Las reglas viven en la entidad: `plato.agotar(motivo, puesto, ahora)` y no un `plato.estado = 'agotado'` suelto en el controlador. Un objeto que solo tiene datos («modelo anémico») es una señal de alarma **si las reglas terminaron en el controlador o en el SQL**. Si viven en servicios de dominio puros, es el otro estilo válido.
 5. **Invariantes.** Lo que el objeto nunca deja romper. Ejemplo: un plato solo se agota si estaba disponible (tocarlo de nuevo lo vuelve a la carta, como pide el Gherkin), y una reactivación dentro del minuto cuenta como toque por error. Se testean sin base de datos.
 6. **Eventos de dominio.** Cuando pasa algo importante, la entidad lo registra (`PlatoAgotado`). El caso de uso lo publica, y de ese mismo evento salen el SSE de la carta (R2) y el evento de tracking `plato_agotado`. Así, una sola fuente alimenta el tiempo real y las métricas.
 7. **Casos de uso con puertos.** `AgotarPlato` recibe un DTO de entrada, busca el plato por un `PlatoRepository` (interfaz), llama a `plato.agotar(...)`, lo guarda, publica los eventos y devuelve un DTO de salida. No sabe si atrás hay PostgreSQL o memoria.
@@ -391,7 +413,7 @@ Es el método equivalente a «De Figma a React», del lado del servidor. Los obj
 | Aspecto | Pregunta |
 |---|---|
 | Responsabilidad | ¿Cuál es su única razón para cambiar? (una sola: es la S de SOLID) |
-| Tipo | ¿Entidad, value object, caso de uso, puerto o adaptador? ¿En qué capa? |
+| Tipo | ¿Entidad, value object, servicio de dominio (funciones puras), caso de uso, puerto o adaptador? ¿En qué capa? |
 | Datos | ¿Qué sabe? |
 | Comportamiento | ¿Qué métodos tiene y qué reglas aplican? |
 | Invariantes | ¿Qué nunca deja que pase? |

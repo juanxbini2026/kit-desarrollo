@@ -30,13 +30,13 @@ flowchart LR
 
 **2. Diseño antes que código.** La experiencia se diseña en Figma (flujos, wireframes y los estados de vacío, carga y error), se prueba con usuarios y recién después se construye. Cada componente pasa de Figma a React **con el mismo nombre y con sus variantes como props**, y nace con sus estados en **Storybook**, que funciona a la vez como catálogo, como test y como documentación.
 
-**3. Objetos antes que tablas.** El backend se diseña de adentro hacia afuera con **Clean Architecture y programación orientada a objetos**. Primero se descubren los objetos con tarjetas CRC recorriendo las historias, después se escriben las reglas del dominio y los casos de uso, y la base de datos llega al final.
+**3. Objetos antes que tablas.** El backend se diseña de adentro hacia afuera con **Clean Architecture y programación orientada a objetos**. Primero se descubren los objetos con tarjetas CRC recorriendo las historias, después se escriben las reglas del dominio y los casos de uso, y la base de datos llega al final. El principio que no se negocia: las reglas viven en el dominio y se testean sin base de datos, sea con objetos ricos o con funciones puras de dominio.
 
 **4. Tests que intentan romper, no que confirman.** Los tests salen del producto y se escriben **antes** del código, por un agente que no ve la implementación, y quedan congelados. Después, un agente **rompedor** ataca cada historia (valores límite, permisos, concurrencia, red, seguridad), y el **mutation testing** le mete errores a propósito al código para comprobar que los tests los detectan.
 
 **5. Aprender mientras se construye.** Cada concepto nuevo (un ADR, un value object, una actualización optimista) se explica en el momento en que se usa: qué es, cómo se aplica a este producto y un ejemplo. La biblioteca de fichas de teoría crece con cada producto.
 
-**6. Proyectos nuevos o existentes.** En un proyecto que ya existe, un agente **relevador** lee primero cómo es: arquitectura, convenciones, dominio, componentes, estilos, tests y los agentes propios del proyecto. Con eso, **el proyecto manda en el cómo y el kit manda en el paso a paso**: lo nuevo entra con el método completo, lo existente mejora solo donde una historia lo toca, y nunca se reescribe nada de golpe.
+**6. Proyectos nuevos o existentes.** En un proyecto que ya existe, un agente **relevador** lee primero cómo es: arquitectura, convenciones, dominio, componentes, estilos, tests y los agentes propios del proyecto. Con eso, **el proyecto manda en el cómo y el kit manda en el paso a paso**: lo que el proyecto ya hace bien se conserva con su nombre, el kit se mete dentro del circuito de trabajo del proyecto en lugar de correr al lado, lo existente mejora solo donde una historia lo toca, y nunca se reescribe nada de golpe.
 
 **7. El portfolio se arma solo.** Cada hito guarda capturas y un GIF, y las decisiones importantes se marcan al escribirlas. Al final, el caso del producto (problema, validación, diseño, arquitectura y resultados) se junta desde lo que ya existe.
 
