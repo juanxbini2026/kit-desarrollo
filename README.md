@@ -32,9 +32,11 @@ flowchart LR
 
 **3. Objetos antes que tablas.** El backend se diseña de adentro hacia afuera con **Clean Architecture y programación orientada a objetos**. Primero se descubren los objetos con tarjetas CRC recorriendo las historias, después se escriben las reglas del dominio y los casos de uso, y la base de datos llega al final.
 
-**4. Aprender mientras se construye.** Cada concepto nuevo (un ADR, un value object, una actualización optimista) se explica en el momento en que se usa: qué es, cómo se aplica a este producto y un ejemplo. La biblioteca de fichas de teoría crece con cada producto.
+**4. Tests que intentan romper, no que confirman.** Los tests salen del producto y se escriben **antes** del código, por un agente que no ve la implementación, y quedan congelados. Después, un agente **rompedor** ataca cada historia (valores límite, permisos, concurrencia, red, seguridad), y el **mutation testing** le mete errores a propósito al código para comprobar que los tests los detectan.
 
-**5. El portfolio se arma solo.** Cada hito guarda capturas y un GIF, y las decisiones importantes se marcan al escribirlas. Al final, el caso del producto (problema, validación, diseño, arquitectura y resultados) se junta desde lo que ya existe.
+**5. Aprender mientras se construye.** Cada concepto nuevo (un ADR, un value object, una actualización optimista) se explica en el momento en que se usa: qué es, cómo se aplica a este producto y un ejemplo. La biblioteca de fichas de teoría crece con cada producto.
+
+**6. El portfolio se arma solo.** Cada hito guarda capturas y un GIF, y las decisiones importantes se marcan al escribirlas. Al final, el caso del producto (problema, validación, diseño, arquitectura y resultados) se junta desde lo que ya existe.
 
 ## Los 12 módulos
 
@@ -46,7 +48,7 @@ flowchart LR
 | D3 · Arquitectura | ¿Con qué y cómo se arma? | Stack, diagramas C4 y ADRs (registros de decisiones) |
 | D4 · Dominio y datos | ¿Qué objetos hay y qué reglas cumplen? | Tarjetas CRC, entidades, invariantes, eventos de dominio y modelo de datos |
 | D5 · Contratos | ¿Cómo se hablan las partes? | API, tiempo real, errores y esquema de eventos |
-| D6 · Calidad | ¿Cómo sé que funciona? | Tests de aceptación, no funcionales y de componentes, y Definition of Done |
+| D6 · Calidad | ¿Cómo sé que funciona? | Tests de aceptación, no funcionales y de componentes, lista de ataques, mutation testing y Definition of Done |
 | D7 · Plan | ¿En qué orden y en qué pedazos? | Esqueleto andante, cortes verticales e hitos |
 | D8 · Construcción | El ciclo de cada historia | Un archivo por historia, con 7 pasos: arranque, diseño técnico, test en rojo, implementación, revisión, aceptación y cierre |
 | D9 · Instrumentación | ¿Se mide lo que hay que medir? | Cobertura de eventos y tablero de métricas |
@@ -65,7 +67,7 @@ Con [resto-qr](https://github.com/juanxbini2026/resto-qr), una carta digital por
 | UX y UI | Su pantalla en Figma, con los estados normal, sin conexión y error, y la regla de «2 toques como máximo» |
 | Dominio | La tarjeta CRC de `Plato` («sabe agotarse», «sabe volver a la carta», «detecta un toque por error») y el caso de uso `AgotarPlato` |
 | Arquitectura | Un ADR: por qué SSE para que el cambio llegue a la carta en tiempo real |
-| Calidad | Cada criterio de aceptación es un test; cada estado es una story de Storybook |
+| Calidad | Cada criterio de aceptación es un test, escrito antes del código. El rompedor prueba dos puestos agotando el mismo plato al mismo tiempo, y el toque a los 59 y a los 61 segundos. Cada estado es una story de Storybook |
 | Construcción | Su archivo de historia, con los 7 pasos y su estado |
 | Métricas | El evento de dominio `PlatoAgotado` alimenta a la vez la carta en vivo y el tracking |
 | Portfolio | La captura del antes y el después, y el ADR contado para un lector externo |
@@ -134,7 +136,7 @@ Así queda la documentación de un producto en su repo de código:
 - [x] Diseño del kit: módulos, unidades, métodos y decisiones ([docs/diseno.md](docs/diseno.md))
 - [ ] `estructura.json` con los 12 módulos y el mapa de avance
 - [ ] Skill `/desarrollo`, empezando por el handoff, la UX y la UI
-- [ ] Agente revisor de cada módulo
+- [ ] Agente revisor de cada módulo y agente rompedor
 - [ ] Exportación del producto a `handoff.json` (cambio en el kit de producto)
 - [ ] Primeras fichas de teoría, escritas a medida que aparezcan
 - [ ] Primer producto construido con el kit: resto-qr

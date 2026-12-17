@@ -48,7 +48,7 @@ _Decidido el 2026-12-17._ Igual que en el kit de producto. El **modo rápido** e
 | D3 · Arquitectura | Las 7 unidades | Stack por defecto y ADRs solo de lo que cambia |
 | D4 · Dominio y datos | Las 8 unidades | Tarjetas CRC, entidades e invariantes, y persistencia |
 | D5 · Contratos | Las 5 unidades | API y errores |
-| D6 · Calidad | Las 6 unidades | Tests de aceptación, stories y Definition of Done |
+| D6 · Calidad | Las 9 unidades | Tests de aceptación, ataques, stories y Definition of Done. Mutation testing solo sobre el dominio |
 | D7 · Plan | Las 5 unidades | Esqueleto andante y orden |
 | D8 · Construcción | Los 7 pasos por historia | Los mismos 7 pasos: no se recortan |
 | D9 · Instrumentación | Las 3 unidades | Solo los eventos que miden el éxito acordado con el cliente |
@@ -147,14 +147,19 @@ Es el corazón del backend: se diseñan **los objetos antes que las tablas**. Ve
 | 5 | Integraciones | Servicios externos: qué se usa, límites y qué pasa si se caen | M1 · terceros |
 
 ### D6 · Calidad — ¿Cómo sé que funciona?
+Los tests tienen que **intentar romper el código**, no confirmar lo que ya hace. Ver «Tests que intentan romper».
+
 | # | Unidad | Qué es | Sale del producto |
 |---|---|---|---|
 | 1 | Estrategia de tests | Qué se prueba en cada nivel (unitario, integración, e2e) | — |
 | 2 | Tests de aceptación | Cada escenario Gherkin se convierte en un test | M6 · Gherkin |
 | 3 | Tests no funcionales | Cada R# se convierte en una prueba con su número: rendimiento, accesibilidad, seguridad | M6 · no funcionales |
 | 4 | Tests de componentes | Las stories de Storybook como tests: de interacción, de accesibilidad y visuales | D2 · componentes, M6 · Gherkin |
-| 5 | Datos de prueba | Seeds y fixtures, con casos de vacío, error y carga | M6 · Gherkin (bordes) |
-| 6 | Definition of Done | Checklist para dar una historia por terminada: tests en verde, cada componente con sus stories, cada clase con su ficha, eventos emitidos y trazabilidad al día | — |
+| 5 | Ataques | La lista de ataques del rompedor para este producto: valores límite, datos inválidos, permisos, tiempo, concurrencia, red y seguridad, aplicada a sus reglas | M6 · Gherkin, R#, D4 · invariantes |
+| 6 | Pruebas de propiedades | Las reglas del dominio que se prueban con cientos de datos al azar (property-based testing) | D4 · invariantes |
+| 7 | Mutation testing | La herramienta (Stryker), dónde se corre y el umbral mínimo de mutantes detectados | — |
+| 8 | Datos de prueba | Seeds y fixtures, con casos de vacío, error y carga | M6 · Gherkin (bordes) |
+| 9 | Definition of Done | Checklist para dar una historia por terminada: tests en verde, ataques del rompedor resueltos, mutation testing sobre el umbral, cada componente con sus stories, cada clase con su ficha, eventos emitidos y trazabilidad al día | — |
 
 ### D7 · Plan de construcción — ¿En qué orden y en qué pedazos?
 | # | Unidad | Qué es | Sale del producto |
@@ -172,9 +177,9 @@ Es el corazón del backend: se diseñan **los objetos antes que las tablas**. Ve
 |---|---|---|
 | 1 | Arranque | Rama, tarea en el tablero, links a los frames de Figma de la historia y chequeo de la Definition of Ready |
 | 2 | Diseño técnico | Los eventos de tracking que emite la historia y las fichas de lo nuevo: casos de uso y clases del backend (ver «Del producto a los objetos») y componentes y hooks del frontend (ver «Lo que Figma no dibuja»), aprobadas antes de escribir código |
-| 3 | Test en rojo | Los tests de aceptación de la historia, fallando |
+| 3 | Test en rojo | El agente `qa` escribe los tests desde el Gherkin, los R# y las fichas, **sin ver código**. Juan revisa la lista de nombres en castellano («¿qué caso falta?»). Los tests quedan **congelados** y en rojo |
 | 4 | Implementación | De adentro hacia afuera, con los agentes constructores. Backend: dominio → caso de uso → adaptadores (repositorio, controlador). Frontend: stories de cada componente → hook → pantalla, leyendo el diseño desde Figma |
-| 5 | Revisión | Code review, y seguridad cuando toca datos o permisos |
+| 5 | Revisión | El **rompedor** ataca lo implementado; cada ataque que rompe algo pasa a ser un test y se arregla el código. Mutation testing sobre lo nuevo. Code review, y seguridad cuando toca datos o permisos |
 | 6 | Aceptación | Demo contra el Gherkin, cada story comparada con su frame de Figma (lado a lado en Storybook), una pasada de heurísticas de UX y chequeo de la Definition of Done |
 | 7 | Cierre | Merge y actualización de la trazabilidad |
 
@@ -349,13 +354,51 @@ Es el método equivalente a «De Figma a React», del lado del servidor. Los obj
 
 Los agentes `backend-dev` y `code-reviewer` de Turnos 2.0 ya trabajan con Clean Architecture: se generalizan para cualquier producto y se les suma la ficha de clase como entrada.
 
+## Tests que intentan romper
+
+_Agregado el 2026-12-17._ **El problema:** si quien escribe el código escribe los tests después, los tests confirman lo que el código hace, no lo que tendría que hacer. Si el código tiene un error, el test lo copia y pasa en verde igual (el **test espejo**). El kit se defiende con cinco reglas.
+
+**1. El test sale del producto, no del código.** Cada escenario Gherkin, cada R# y cada invariante del dominio es un test, y se escribe **antes** del código (D8 · paso 3). Un test que ya está en rojo antes de que exista el código prueba algo real.
+
+**2. Quien escribe los tests no escribe el código.**
+- El agente `qa` escribe los tests leyendo solo el Gherkin, los R#, las fichas de diseño técnico y los contratos. **No ve la implementación.**
+- Los tests quedan **congelados**: el agente que implementa no los puede modificar. Si cree que un test está mal, lo plantea con su razón y decide Juan.
+- Cada test se nombra con una frase y con el ID de lo que prueba (`H6-E3 · tocar un plato agotado lo vuelve a la carta`). Así Juan revisa la lista sin leer código y responde la pregunta de PM: ¿qué caso falta?
+
+**3. Un agente rompedor.** Después de implementar, un agente nuevo, `rompedor`, tiene un solo objetivo: encontrar cómo romper la historia. Trabaja con la lista de ataques del producto (D6 · 5):
+
+| Ataque | Ejemplo en resto-qr |
+|---|---|
+| Valores límite | Precio 0, un nombre de 500 caracteres, una carta sin platos |
+| Datos inválidos | Campos que faltan, texto donde va un número, una categoría que no existe |
+| Permisos | Cocina que edita precios, un acceso dado de baja, el local de otro dueño |
+| Tiempo | El toque a los 59 y a los 61 segundos del «toque por error», el cambio de día |
+| Concurrencia | Dos puestos agotan el mismo plato al mismo tiempo |
+| Red | Sin conexión, una respuesta lenta, el servidor que se cae a mitad de una operación |
+| Seguridad | Inyección SQL, un script dentro del nombre de un plato |
+
+Cada ataque que rompe algo se convierte **primero en un test** (que queda en rojo) y **después** se arregla el código. El rompedor no arregla: solo ataca e informa.
+
+**4. Mutation testing: tests que vigilan a los tests.** Stryker le mete errores a propósito al código (cambia un `>` por `>=`, borra una línea, invierte un `if`) y corre los tests. Si algún test falla, detectó el error. Si todos siguen en verde, ese error pasaría desapercibido y falta un test. El resultado es el **porcentaje de mutantes detectados**.
+- Se corre sobre el dominio y los casos de uso, donde están las reglas. En la interfaz alcanza con las stories y los e2e.
+- El umbral se fija en el D6 (por ejemplo, 80% en el dominio) y forma parte de la Definition of Done.
+- **La cobertura no alcanza**: un test puede ejecutar todo el código sin verificar nada. El número que importa es el de mutación.
+
+**5. Pruebas de propiedades para las reglas.** Con fast-check, en vez de un caso se generan cientos de datos al azar y se verifica que la regla se cumpla siempre: «ningún `Precio` creado es negativo», «agotar y volver a tocar deja el plato como estaba». Encuentra los casos raros que a nadie se le ocurren.
+
+**La pirámide.** Muchos tests unitarios (dominio y casos de uso, en milisegundos), algunos de integración (PostgreSQL y HTTP reales) y pocos de punta a punta (Playwright, solo los caminos críticos). Las stories de Storybook cubren los componentes.
+
+**En el mapa**, la vista de trazabilidad muestra por historia: escenarios cubiertos, ataques del rompedor (encontrados y resueltos) y el porcentaje de mutación.
+
+**Fichas de teoría que entran acá**: pirámide de tests, TDD y test en rojo, test espejo, valores límite, mutation testing, property-based testing y fakes contra mocks.
+
 ## Ver el avance
 
 Una sola página, `mapa.html`, que lee los archivos del kit, el resultado de los tests y Git, y se regenera al cerrar cada unidad o historia. También se enlaza desde el hub para verla en el celular. Tiene cuatro vistas, de lo general a lo particular:
 
 1. **Mapa de módulos.** El mismo formato del mapa de producto: D0 a D11 con sus unidades, en pendiente, en curso o aprobado, y el porcentaje total. Responde "¿en qué etapa estamos?".
 2. **Tablero de historias** (la vista principal durante D8). Una fila por historia y una columna por paso: diseño (D1/D2) → arranque → diseño técnico → test en rojo → implementación → revisión → aceptación → cierre. Cada celda tiene su color, y cada historia muestra la miniatura de su pantalla en Figma. Responde "¿qué falta para el MVP?".
-3. **Trazabilidad.** Por historia, sus escenarios Gherkin con el estado real del test (pasa, falla o no existe) y sus R# y eventos. El verde **no lo marca nadie a mano: sale de correr los tests**. Responde "¿lo que construimos hace lo que el producto pidió?".
+3. **Trazabilidad.** Por historia, sus escenarios Gherkin con el estado real del test (pasa, falla o no existe), sus R# y eventos, los ataques del rompedor y el porcentaje de mutación. El verde **no lo marca nadie a mano: sale de correr los tests**. Responde "¿lo que construimos hace lo que el producto pidió?".
 4. **Hitos.** Una línea de tiempo con las versiones (`v0.1.0` el esqueleto, `v0.x` las demos, `v1.0.0` el piloto) y qué historias entran en cada una. Es la vista que se le muestra al cliente.
 
 ## Teoría: aprender sobre la marcha
@@ -454,7 +497,7 @@ _Agregado el 2026-12-17._ El producto terminado también se **muestra**: a un cl
 ## Piezas
 
 - **Skill `/desarrollo`**: la orquestadora. Reusa los scripts del kit de producto (`crear-producto.js` y `mapa-producto.js` ya leen otra estructura con `KIT_ESTRUCTURA`), con su propio `estructura.json`.
-- **Agentes**: se generalizan los de Turnos 2.0 (`spec-analyst`, `orchestrator`, `backend-dev`, `ui-builder`, `qa`, `code-reviewer`, `seguridad`, `auditor-externo`). Se suma `revisor-desarrollo`, que mira cada módulo contra su gate.
+- **Agentes**: se generalizan los de Turnos 2.0 (`spec-analyst`, `orchestrator`, `backend-dev`, `ui-builder`, `qa`, `code-reviewer`, `seguridad`, `auditor-externo`). Se suman dos: `revisor-desarrollo`, que mira cada módulo contra su gate, y `rompedor`, que ataca cada historia implementada. `qa` pasa a ser el único autor de los tests, sin ver el código.
 - **Scripts nuevos**: `exportar-handoff.js` (producto → `handoff.json`) y la matriz de trazabilidad en el mapa.
 
 ## Cambios que pide en el kit de producto
