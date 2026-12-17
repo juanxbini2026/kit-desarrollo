@@ -4,13 +4,14 @@ titulo: ""
 paso_actual: 1
 estado: falta
 rama: ""
+jira: ""
 actualizado: AAAA-MM-DD
 ---
 
 # H<n> · <Título>
 
 > **Historia:** Como <actor>, quiero <acción>, para <beneficio>. ([producto](<link al archivo de user stories>))
-> **Escenarios:** H<n>-E1 … H<n>-E<k> · **Requisitos:** R… · **Eventos:** …
+> **Jira:** <clave> · **Escenarios:** H<n>-E1 … H<n>-E<k> · **Requisitos:** R… · **Eventos:** …
 > **Conceptos nuevos:** <fichas que aparecen en esta historia>
 
 | Paso | Estado |

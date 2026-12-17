@@ -14,10 +14,10 @@ Ver [adoptar.md](adoptar.md). Lo hace el agente `relevador`, de solo lectura.
 ## D0 · Handoff
 **Entrada:** el producto (`producto/<slug>/`), sobre todo M5 (alcance y backlog), M6 (historias, Gherkin, requisitos, blueprint y preguntas abiertas) y M7 (eventos). En modo adoptar, también el perfil.
 - **IDs estables:** cada historia (`H#`), cada escenario (`H#-E#`), cada requisito (`R#`) y cada evento tienen un ID. Si los escenarios del producto no tienen ID, se numeran en el orden en que aparecen y se anota.
-- `handoff.json` guarda las listas de IDs y el commit del repo de producto del que salieron.
+- `handoff.json` guarda las listas de IDs, la clave de Jira de cada historia ([jira.md](jira.md)) y el commit del repo de producto del que salieron.
 - **Huecos:** todo lo que falta para construir se escribe como pregunta abierta en la bitácora del producto, nunca se inventa.
 
-**Gate:** todas las historias del alcance con ID y con al menos un escenario de error · cero preguntas bloqueantes sin respuesta · Definition of Ready escrita · `handoff.json` generado.
+**Gate:** todas las historias del alcance con ID y con al menos un escenario de error · cero preguntas bloqueantes sin respuesta · Definition of Ready escrita · `handoff.json` generado · si el proyecto usa Jira, cada historia con su clave.
 
 ## D1 · Experiencia (UX)
 **Entrada:** el blueprint del M6 (FigJam), las historias y los actores.
@@ -76,12 +76,13 @@ Ver [adoptar.md](adoptar.md). Lo hace el agente `relevador`, de solo lectura.
 ## D7 · Plan de construcción
 - **Esqueleto andante primero:** el recorrido mínimo de punta a punta, desplegado, con tests, Storybook configurado (estilos, providers como decorators y MSW) y CI. Es la versión `v0.1.0`.
 - Cortes verticales: cada historia atraviesa todas las capas.
-- Orden según dependencias del M5 y riesgo. Hitos con demo y versión (`v0.x`), cada uno con capturas y un GIF en `docs/portfolio/assets/`.
+- Orden según dependencias del M5 y riesgo.
+- Los cortes verticales van a Jira como subtareas de su historia, por CSV ([jira.md](jira.md)); si el proyecto no usa Jira, a `/tablero`. Hitos con demo y versión (`v0.x`), cada uno con capturas y un GIF en `docs/portfolio/assets/`.
 
 **Gate:** esqueleto desplegado y en verde · orden de historias aprobado · (completo) hitos con fecha y tablero cargado.
 
 ## D8 · Construcción
-Ver [ciclo-historia.md](ciclo-historia.md). `00-historias.md` es el índice con el estado de los 7 pasos de cada historia; cada historia tiene su archivo.
+Ver [ciclo-historia.md](ciclo-historia.md). `00-historias.md` es el índice con el estado de los 7 pasos de cada historia; cada historia tiene su archivo. La tarjeta de Jira acompaña: En curso, En revisión y Hecho ([jira.md](jira.md)).
 
 **Gate:** todas las historias del alcance cerradas (paso 7) con la Definition of Done cumplida.
 

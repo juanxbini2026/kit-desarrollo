@@ -5,8 +5,8 @@ Cada historia vive en `D8-Construccion/H<n>-<slug>.md` (plantilla en `plantillas
 **Por qué así:** si quien escribe el código escribe los tests después, los tests confirman lo que el código hace, no lo que tendría que hacer (el **test espejo**). El ciclo separa quién escribe los tests de quién implementa, y suma a alguien cuyo trabajo es romper.
 
 ## 1 · Arranque
-- Rama corta desde la rama de desarrollo (`h<n>-<slug>`, o la convención del proyecto).
-- Tarea en el tablero.
+- Rama corta desde la rama de desarrollo (`<clave Jira>-h<n>-<slug>`, o la convención del proyecto).
+- Tarjeta de Jira a **En curso** ([jira.md](jira.md)).
 - Links a los frames de Figma de la historia.
 - Definition of Ready: si algo no se cumple, la historia no arranca y el hueco vuelve al producto.
 - Conceptos nuevos que aparecen en la historia, con su ficha.
@@ -32,6 +32,7 @@ Cada historia vive en `D8-Construccion/H<n>-<slug>.md` (plantilla en `plantillas
 - **Quien implementa no modifica los tests.** Si cree que uno está mal, lo plantea con su razón y decide Juan.
 
 ## 5 · Revisión
+Tarjeta de Jira a **En revisión**.
 1. **Rompedor.** El agente `rompedor` ataca la historia con la lista de ataques del producto (D6). No arregla: informa cada ataque, si rompió algo y cómo reproducirlo.
 2. **Cada ataque que rompe algo** pasa primero a ser un test (que queda en rojo) y después se arregla el código.
 3. **Mutation testing** sobre el código nuevo del dominio y los casos de uso. Debajo del umbral, faltan tests: se suman y se vuelve a medir.
@@ -44,7 +45,7 @@ Cada historia vive en `D8-Construccion/H<n>-<slug>.md` (plantilla en `plantillas
 - Definition of Done cumplida.
 
 ## 7 · Cierre
-- Merge con el OK de Juan.
+- Merge con el OK de Juan y tarjeta de Jira a **Hecho**.
 - Trazabilidad al día: cada escenario con su test, cada evento con su emisión.
 - Fila actualizada en `00-historias.md`, mapa regenerado, bitácora y commit.
 

@@ -126,7 +126,7 @@
           {
             "id": "ids",
             "nombre": "Inventario de IDs",
-            "def": "Historias, escenarios, requisitos y eventos con un ID estable, en handoff.json.",
+            "def": "Historias, escenarios, requisitos y eventos con un ID estable, y la clave de Jira de cada historia, en handoff.json.",
             "archivo": "02-inventario-ids.md",
             "teoria": [
               "trazabilidad"
@@ -696,9 +696,8 @@
           {
             "id": "tablero",
             "nombre": "Tablero",
-            "def": "Las tareas a /tablero o a Jira.",
-            "archivo": "05-tablero.md",
-            "rapido": false
+            "def": "Los cortes verticales como subtareas de su historia en Jira (CSV), o en /tablero si el proyecto no usa Jira.",
+            "archivo": "05-tablero.md"
           }
         ]
       ]

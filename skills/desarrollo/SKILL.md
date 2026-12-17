@@ -57,7 +57,8 @@ Cada historia tiene su archivo `D8-Construccion/H<n>-<slug>.md` ([plantilla](ref
 - **Trazabilidad siempre:** cada test, frame, commit y evento cita el ID que lo originó (`H6-E3`, `R2`, `plato_agotado`).
 - **En modo adoptar, el proyecto manda en el cómo** (carpetas, nombres, librerías, estilos, formato de docs y commits) y el kit manda en el paso a paso. Nunca se reformatea ni se refactoriza código que ninguna historia toca.
 - **El backend respeta el principio:** las reglas viven en el dominio y se testean sin base ni framework. Por defecto con objetos ricos; en modo adoptar, con el estilo del proyecto.
-- **Git:** commits en español, sin línea de coautoría. Nada directo a la rama de producción. Merges y push con el OK de Juan.
+- **Jira:** el backlog del kit de producto sigue en el mismo Jira. Vos generás los CSV (subtareas) y Juan importa y mueve las tarjetas; no se usa la API ([jira.md](references/jira.md)). Jira dice en qué columna está cada trabajo; los `.md`, cómo se hizo y por qué.
+- **Git:** commits en español, sin línea de coautoría, con la clave de Jira y el ID del kit (`RQ-12 H6: …`). Nada directo a la rama de producción. Merges y push con el OK de Juan.
 - **Producción, secretos y datos reales:** nada se ejecuta en producción sin confirmación explícita. No se leen archivos de secretos ni volcados de base.
 - **Portfolio:** cada hito guarda capturas en `docs/portfolio/assets/`; los ADR que van al caso se marcan al escribirlos.
 
@@ -73,6 +74,7 @@ Reescribí "Dónde estamos" en `bitacora.md` (módulo o historia actual, próxim
 | [ciclo-historia.md](references/ciclo-historia.md) | Los 7 pasos de cada historia, los tests que rompen y el rompedor |
 | [adoptar.md](references/adoptar.md) | Modo adoptar: relevamiento, perfil, ritmos de adopción y circuito del proyecto |
 | [modos.md](references/modos.md) | Nuevo o adoptar, completo o rápido, y el stack por defecto |
+| [jira.md](references/jira.md) | Claves de Jira en el handoff, subtareas por CSV, columnas por paso y claves en git |
 | [nivel.md](references/nivel.md) | Qué domina Juan y qué es nuevo |
 | [teoria/](references/teoria/README.md) | Fichas de teoría, una por concepto |
 | [plantillas/](references/plantillas/) | Historia, ADR, ficha de clase, ficha de componente y perfil |

@@ -156,6 +156,7 @@ skills/desarrollo/
     ├── ciclo-historia.md    los 7 pasos de cada historia y la lista de ataques
     ├── adoptar.md           proyectos que ya existen
     ├── modos.md             nuevo o adoptar, completo o rápido, stack por defecto
+    ├── jira.md              claves, subtareas por CSV y columnas por paso
     ├── nivel.md             qué se explica completo y qué se recuerda
     ├── teoria/              fichas de teoría (crecen con el uso)
     └── plantillas/          historia, ADR, ficha de clase, ficha de componente, perfil
